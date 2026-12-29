@@ -25,6 +25,8 @@ pub async fn headers(State(state): State<AppState>, request: Request, next: Next
         (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
         (header::X_FRAME_OPTIONS, "DENY"),
         (HeaderName::from_static("cross-origin-opener-policy"), "same-origin"),
+        // Otra web no puede incrustar las fotos ni los videos de esta.
+        (HeaderName::from_static("cross-origin-resource-policy"), "same-origin"),
         (HeaderName::from_static("permissions-policy"), "camera=(), microphone=(), geolocation=(), payment=()"),
     ] {
         headers.insert(name, HeaderValue::from_static(value));
